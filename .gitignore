@@ -12,3 +12,4 @@ sessions
 config/cert.pem
 config/key.pem
 output.txt
+/.idea/sonarlint

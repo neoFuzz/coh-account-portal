@@ -1,0 +1,19 @@
+{
+  "name": "dbquery",
+  "version": "1.0.0",
+  "description": "Node.js port of the City of Heroes / Ouroboros DBQuery utility. Speaks the native NetLink binary protocol to a DBServer.",
+  "type": "module",
+  "bin": {
+    "dbquery": "src/cli.mjs"
+  },
+  "main": "src/index.mjs",
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "SEE LICENSE IN ../README.md",
+  "private": true
+}

@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
+const DbqCommand = require('../Util/DbqCommand.js');
 
 /**
  * Represents a character in the system.
@@ -36,7 +37,7 @@ class Character {
         const exists = await this.checkCharacterInDB(name);
 
         if (exists) {
-            const cmd = `${process.env.DBQUERY} -getcharacter "${this.escapeShellArg(name)}"`;
+            const cmd = DbqCommand.build(`-getcharacter "${this.escapeShellArg(name)}"`);
             global.appLogger.info("Running loadcharacter...")
             this.results = this.execCommand(cmd).split('\n');
             this.parseResults();
@@ -187,7 +188,7 @@ class Character {
 
         fs.writeFileSync(tempFilePath, charfile);
 
-        const cmd = `${process.env.DBQUERY} -putcharacter < ${tempFilePath} 2>&1`;
+        const cmd = DbqCommand.build(`-putcharacter "${tempFilePath}"`);
         this.execCommand(cmd, 10000);
 
         fs.unlinkSync(tempFilePath); // Clean up temp file

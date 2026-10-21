@@ -21,7 +21,8 @@
             "skipFiles": [
                 "<node_internals>/**"
             ],
-            "program": "${workspaceFolder}/DBQ-Cli.js",
+            "program": "${workspaceFolder}/App/Util/dbquery/src/cli.mjs",
+            "args": ["-db", "127.0.0.1", "-dbquery"],
             "console": "integratedTerminal"
         }
     ]

@@ -1,6 +1,7 @@
 const { execSync } = require('child_process');
 const axios = require('axios');
 const SqlServer = require('../Util/SqlServer.js');
+const DbqCommand = require('../Util/DbqCommand.js');
 
 /**
  * Formats time in seconds to a string in the format HH:MM:SS.
@@ -117,13 +118,19 @@ class CoHStats {
         console.error('Error fetching server status from API:', error);
         return { status: 'Offline' };
       }
-    } else if (process.env.DBQUERY) {
+    } else if (process.env.DBSERVER || process.env.DBQUERY) {
       try {
-        const cmd = `${process.env.DBQUERY} -dbquery`;
+        const cmd = DbqCommand.build('-dbquery');
         global.appLogger.info("Running command: " + cmd);
         const results = execSync(cmd, { timeout: 5000, stdio: ['pipe', 'pipe', 'ignore'] }).toString();
-        if (results.length > 0) {
-          const uptime = results.split('\n')[10].split(',');
+        // Locate the status line by content (e.g.
+        // "DbServer started on 2026-10-21 20:55:25, Up 3 hours, 11 minutes")
+        // rather than a fixed line index, which varies with the client output.
+        const startedLine = results
+          .split('\n')
+          .find(line => /DbServer started/i.test(line));
+        if (startedLine) {
+          const uptime = startedLine.split(',');
           return {
             status: 'Online',
             uptime: uptime[1].trim() + ' ' + uptime[2].trim(),
