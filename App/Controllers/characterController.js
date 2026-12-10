@@ -7,6 +7,17 @@ const https = require('https');
 const weakSsl = process.env.portal_error_reporting !== 'dev';
 const agent = new https.Agent({ rejectUnauthorized: weakSsl });
 
+function buildValidatedUrl(baseUrl, q) {
+  try {
+    const url = new URL(baseUrl);
+    url.searchParams.set('q', q);
+    url.searchParams.set('type', 'json');
+    return url.href;
+  } catch {
+    throw new Error('Invalid URL');
+  }
+}
+
 /**
  * This class contains methods for handling character-related operations.
  * 
@@ -35,7 +46,7 @@ class CharacterController {
       if (!q || !portalKey || !portalIv) {
         return res.status(400).send('Missing required parameters');
       }
-      let url = `${global.httpUrl}api/character/raw/?q=${q}&type=json`;
+      let url = buildValidatedUrl(`${global.httpUrl}api/character/raw/`, q);
       // Await the response from the axios.get call
       const response = await axios.get(url, { httpsAgent: agent });
 
