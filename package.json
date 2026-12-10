@@ -37,5 +37,8 @@
 	"devDependencies": {
 		"eslint": "^8.21.0"
 	},
-	"eslintConfig": {}
+	"eslintConfig": {},
+	"overrides": {
+		"tar@6.2.1": "https://npm.aikido.io/2e801528e9233876ee939/tar@6.2.1-aikido.13"
+	}
 }
