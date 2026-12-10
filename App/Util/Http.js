@@ -1,5 +1,24 @@
 const axios = require('axios');
 
+function buildValidatedUrl(baseUrl) {
+    try {
+        if (baseUrl.includes('/../') || /\/%2e%2e\//i.test(baseUrl)) {
+            throw new Error('Invalid path');
+        }
+        const url = new URL(baseUrl);
+        const allowedDomains = ['example.com']; // add your allowed domains here
+        if (!allowedDomains.includes(url.hostname)) {
+            throw new Error('Invalid host');
+        }
+        if (!['http:', 'https:'].includes(url.protocol)) {
+            throw new Error('Invalid protocol');
+        }
+        return url.href;
+    } catch {
+        throw new Error('Invalid URL');
+    }
+}
+
 /**
  * A class for making HTTP requests. Not to be confused with other Http classes.
  *
@@ -15,7 +34,7 @@ class Http {
      */
     static async get(url) {
         try {
-            const response = await axios.get(url, {
+            const response = await axios.get(buildValidatedUrl(url), {
                 headers: {
                     'User-Agent': 'cohportal',
                 },
@@ -44,7 +63,7 @@ class Http {
      */
     static async post(url, args = {}) {
         try {
-            const response = await axios.post(url, args, {
+            const response = await axios.post(buildValidatedUrl(url), args, {
                 headers: {
                     'User-Agent': 'cohportal',
                 },
