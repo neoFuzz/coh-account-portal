@@ -12,7 +12,7 @@
 	"dependencies": {
 		"@dr.pogodin/csurf": "^1.13.0",
 		"account-portal": "file:",
-		"axios": "^1.7.4",
+		"axios": "^1.21.0",
 		"better-sqlite3": "^11.1.2",
 		"child_process": "^1.0.2",
 		"connect-redis": "^7.1.1",
