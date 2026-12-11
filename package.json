@@ -22,7 +22,7 @@
 		"dotenv": "^16.4.5",
 		"egoroof-blowfish": "^4.0.1",
 		"express": "^4.14.0",
-		"express-rate-limit": "^7.4.0",
+		"express-rate-limit": "^8.7.5",
 		"express-session": "^1.18.0",
 		"fs": "^0.0.1-security",
 		"helmet": "^7.1.0",
@@ -39,6 +39,7 @@
 	},
 	"eslintConfig": {},
 	"overrides": {
+		"raw-body@<4.0.0": "4.0.0",
 		"tar@6.2.1": "https://npm.aikido.io/2e801528e9233876ee939/tar@6.2.1-aikido.13"
 	}
 }
